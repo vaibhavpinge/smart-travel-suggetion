@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TripPick — Smart Travel Suggestions</title>
+
+  <!-- Google Fonts: Inter (reliable, fast) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap & Icons (from official CDNs) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <!-- <link href="./assets/style.css" rel="stylesheet"> -->
+   <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-compass"></i> smart Travel</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#results">Suggestions</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <button id="btnShare" class="btn btn-outline-secondary"><i class="bi bi-share"></i> Share filters</button>
+          <a class="btn btn-primary" href="#" id="btnDownload"><i class="bi bi-download"></i> Export list</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="brand-gradient text-white py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-5 fw-bold">Find the right place for your budget, time & vibe</h1>
+          <p class="lead">Tell us your trip budget, session duration (days), and crowd preference. We’ll match destinations that fit your plan.</p>
+          <div class="d-flex align-items-center gap-3 small">
+            <div><i class="bi bi-currency-rupee"></i> Budget-aware</div>
+            <div><i class="bi bi-clock"></i> Time-smart</div>
+            <div><i class="bi bi-people"></i> Crowd level tuned</div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="bg-white text-dark rounded-4 p-3 shadow">
+            <div class="d-flex align-items-center"><i class="bi bi-magic me-2 text-primary"></i><strong>Quick Start</strong></div>
+            <div class="mt-2 row g-2">
+              <div class="col-6">
+                <label class="form-label small">Total Budget (₹)</label>
+                <input type="number" class="form-control" id="qsBudget" placeholder="25000" min="0">
+              </div>
+              <div class="col-6">
+                <label class="form-label small">Duration (days)</label>
+                <input type="number" class="form-control" id="qsDays" placeholder="5" min="1">
+              </div>
+              <div class="col-12">
+                <label class="form-label small">Crowd preference</label>
+                <select id="qsCrowd" class="form-select">
+                  <option value="any">Any</option>
+                  <option value="quiet">Quiet</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="lively">Lively</option>
+                </select>
+              </div>
+              <div class="col-12 d-grid">
+                <button class="btn btn-primary" id="qsFind"><i class="bi bi-search"></i> Find matches</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <div class="row g-4">
+      <!-- FILTERS -->
+      <aside class="col-lg-3">
+        <div class="card sticky-sidebar">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-funnel me-2 text-primary"></i>
+              <h5 class="m-0">Filters</h5>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Total Budget (₹)</label>
+              <input type="range" class="form-range" min="5000" max="200000" step="1000" id="fBudget" />
+              <div class="d-flex justify-content-between small">
+                <span>₹5k</span><span id="fBudgetVal">₹50k</span><span>₹2L</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Duration (days)</label>
+              <input type="range" class="form-range" min="1" max="21" step="1" id="fDays" />
+              <div class="d-flex justify-content-between small">
+                <span>1</span><span id="fDaysVal">5</span><span>21</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Crowd level</label>
+              <select id="fCrowd" class="form-select">
+                <option value="any">Any</option>
+                <option value="quiet">Quiet (≤40)</option>
+                <option value="balanced">Balanced (41–70)</option>
+                <option value="lively">Lively (≥71)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Public transport</label>
+              <select id="fTransit" class="form-select">
+                <option value="any">No preference</option>
+                <option value="good">Good (≥3)</option>
+                <option value="excellent">Excellent (≥4)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Best month</label>
+              <select id="fMonth" class="form-select">
+                <option value="any">Any</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Search by name/location</label>
+              <input id="fSearch" class="form-control" placeholder="e.g., Manali or Goa" />
+            </div>
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-secondary" id="fReset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+            </div>
+
+            <hr/>
+
+            <div class="mb-2">
+              <label class="form-label">Sort by</label>
+              <select id="fSort" class="form-select">
+                <option value="best">Best match</option>
+                <option value="budgetLow">Budget (low → high)</option>
+                <option value="budgetHigh">Budget (high → low)</option>
+                <option value="crowdLow">Crowd (low → high)</option>
+                <option value="transitHigh">Transit (high → low)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RESULTS -->
+      <section class="col-lg-9" id="results">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <div class="small text-muted"><span id="resultCount">0</span> places match your filters</div>
+          <div class="small">
+            <span class="me-2"><span class="crowd-dot crowd-low"></span>Quiet</span>
+            <span class="me-2"><span class="crowd-dot crowd-mid"></span>Balanced</span>
+            <span><span class="crowd-dot crowd-high"></span>Lively</span>
+          </div>
+        </div>
+        <div id="cards" class="row g-3"></div>
+      </section>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="mt-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="mb-3"><i class="bi bi-info-circle me-2 text-primary"></i>How matching works</h5>
+          <ol class="mb-0">
+            <li>We estimate <strong>trip cost</strong> = per-day cost × your days.</li>
+            <li>We score by closeness to your <strong>budget</strong>, <strong>duration fit</strong>, <strong>crowd vibe</strong>, and <strong>transit quality</strong>.</li>
+            <li>Results are ranked by the composite score called <em>Best match</em>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CARD TEMPLATE -->
+  <template id="tplCard">
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img class="card-img-top" alt="" />
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <div>
+              <h6 class="card-title mb-0 name"></h6>
+              <div class="text-muted small location"></div>
+            </div>
+            <span class="badge crowdBadge"></span>
+          </div>
+          <div class="mt-2 small">
+            <div><i class="bi bi-currency-rupee"></i><span class="perDay"></span> / day • <i class="bi bi-bus-front"></i> Transit <span class="transit"></span>/5</div>
+            <div><i class="bi bi-sun"></i> Best months: <span class="months"></span></div>
+            <div><i class="bi bi-tags"></i> <span class="tags"></span></div>
+          </div>
+          <div class="mt-auto d-flex gap-2 pt-3">
+            <button class="btn btn-outline-primary btn-sm w-100 btnItinerary"><i class="bi bi-magic"></i> Itinerary</button>
+            <button class="btn btn-outline-secondary btn-sm w-100 btnCopy"><i class="bi bi-clipboard"></i> Copy</button>
+          </div>
+        </div>
+        <div class="card-footer bg-white small d-flex justify-content-between">
+          <div>Trip est: <strong class="tripCost"></strong></div>
+          <div>Score: <strong class="score"></strong></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Bootstrap Bundle + App -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- <script src="./assets/app.js"></script> -->
+   <script src="a"></script>
+</body>
+</html>

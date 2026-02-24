@@ -1,0 +1,28 @@
+/* Global font stack: Inter with safe fallbacks */
+html, body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+:root{
+  --brand:#0ea5e9;
+}
+
+.brand-gradient{
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+}
+
+.card-img-top{ height: 180px; object-fit: cover; }
+.sticky-sidebar{ position: sticky; top: 1rem; }
+
+.crowd-dot{
+  width:10px; height:10px; border-radius:50%;
+  display:inline-block; margin-right:6px;
+}
+.crowd-low{ background:#22c55e }
+.crowd-mid{ background:#eab308 }
+.crowd-high{ background:#ef4444 }
+
+.pointer{ cursor:pointer }
+
+/* Make sure toasts float above everything */
+.toast{ z-index: 1060; }
